@@ -15,10 +15,14 @@ import dev.punkforge.scratchpad.screens.ScreenChrome
 import dev.punkforge.scratchpad.ui.theme.ScratchpadTheme
 
 @Composable
-fun BarGraphScreen(modifier: Modifier = Modifier) {
+fun BarGraphScreen(
+    modifier: Modifier = Modifier,
+    onBack: () -> Unit,
+) {
     ScreenChrome(
         title = "Bar Graph",
         modifier = modifier,
+        onBack = onBack,
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         BarChart(data = listOf(10f, 20f, 30f, 40f, 50f))
@@ -46,6 +50,6 @@ fun BarChart(data: List<Float>) {
 @Composable
 private fun BarGraphScreenPreview() {
     ScratchpadTheme {
-        BarGraphScreen()
+        BarGraphScreen(onBack = {})
     }
 }

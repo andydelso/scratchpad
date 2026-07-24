@@ -15,10 +15,14 @@ import dev.punkforge.scratchpad.screens.ScreenChrome
 import dev.punkforge.scratchpad.ui.theme.ScratchpadTheme
 
 @Composable
-fun LineGraphScreen(modifier: Modifier = Modifier) {
+fun LineGraphScreen(
+    modifier: Modifier = Modifier,
+    onBack: () -> Unit,
+) {
     ScreenChrome(
         title = "Line Graph",
         modifier = modifier,
+        onBack = onBack,
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         LineChart(points = listOf(10f, 20f, 30f, 40f, 50f))
@@ -49,6 +53,6 @@ fun LineChart(points: List<Float>) {
 @Composable
 private fun LineGraphScreenPreview() {
     ScratchpadTheme {
-        LineGraphScreen()
+        LineGraphScreen(onBack = {})
     }
 }
