@@ -1,10 +1,12 @@
 package dev.punkforge.scratchpad.screens.graphs.line
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -25,7 +27,12 @@ fun LineGraphScreen(
         onBack = onBack,
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
-        LineChart(points = listOf(10f, 20f, 30f, 40f, 50f))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            LineChart(points = listOf(10f, 20f, 30f, 40f, 50f))
+        }
     }
 }
 

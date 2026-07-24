@@ -1,10 +1,12 @@
 package dev.punkforge.scratchpad.screens.graphs.bar
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -25,7 +27,12 @@ fun BarGraphScreen(
         onBack = onBack,
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
-        BarChart(data = listOf(10f, 20f, 30f, 40f, 50f))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            BarChart(data = listOf(10f, 20f, 30f, 40f, 50f))
+        }
     }
 }
 

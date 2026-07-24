@@ -1,9 +1,12 @@
 package dev.punkforge.scratchpad.screens.graphs.pie
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -24,15 +27,20 @@ fun PieGraphScreen(
         onBack = onBack,
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
-        PieChart(
-            data = mapOf(
-                "A" to 10f,
-                "B" to 20f,
-                "C" to 30f,
-                "D" to 40f,
-                "E" to 50f
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            PieChart(
+                data = mapOf(
+                    "A" to 10f,
+                    "B" to 20f,
+                    "C" to 30f,
+                    "D" to 40f,
+                    "E" to 50f
+                )
             )
-        )
+        }
     }
 }
 

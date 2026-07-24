@@ -11,3 +11,6 @@ data object LineGraph : NavKey
 
 @Serializable
 data object PieGraph : NavKey
+
+@Serializable
+data object ArcGraph : NavKey
