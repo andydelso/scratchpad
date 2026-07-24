@@ -5,3 +5,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data object BarGraph : NavKey
+
+@Serializable
+data object LineGraph : NavKey

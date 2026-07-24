@@ -18,6 +18,7 @@ import dev.punkforge.scratchpad.ui.theme.ScratchpadTheme
 fun BarGraphScreen(modifier: Modifier = Modifier) {
     ScreenChrome(
         title = "Bar Graph",
+        modifier = modifier,
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         BarChart(data = listOf(10f, 20f, 30f, 40f, 50f))
