@@ -1,0 +1,7 @@
+package dev.punkforge.scratchpad.screens.graphs
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object BarGraph : NavKey
