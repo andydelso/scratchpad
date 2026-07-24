@@ -24,16 +24,13 @@ class MainActivity : ComponentActivity() {
         val navigator: Navigator = koin.get()
         setContent {
             ScratchpadTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NavDisplay(
-                        backStack = navigator.backStack,
-                        modifier = Modifier.padding(innerPadding),
-                        onBack = { navigator.goBack() },
-                        entryProvider = entryProvider {
-                            screenEntries.forEach { with(it) { register() } }
-                        }
-                    )
-                }
+                NavDisplay(
+                    backStack = navigator.backStack,
+                    onBack = { navigator.goBack() },
+                    entryProvider = entryProvider {
+                        screenEntries.forEach { with(it) { register() } }
+                    }
+                )
             }
         }
     }
