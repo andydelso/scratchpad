@@ -9,10 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import dev.punkforge.scratchpad.nav.Navigator
 import dev.punkforge.scratchpad.nav.ScreenEntry
-import dev.punkforge.scratchpad.screens.home.Home
 import dev.punkforge.scratchpad.ui.theme.ScratchpadTheme
 import org.koin.android.ext.android.getKoin
 
@@ -20,15 +19,16 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val screenEntries: List<ScreenEntry> = getKoin().getAll()
+        val koin = getKoin()
+        val screenEntries: List<ScreenEntry> = koin.getAll()
+        val navigator: Navigator = koin.get()
         setContent {
             ScratchpadTheme {
-                val backStack = rememberNavBackStack(Home)
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavDisplay(
-                        backStack = backStack,
+                        backStack = navigator.backStack,
                         modifier = Modifier.padding(innerPadding),
-                        onBack = { backStack.removeLastOrNull() },
+                        onBack = { navigator.goBack() },
                         entryProvider = entryProvider {
                             screenEntries.forEach { with(it) { register() } }
                         }
