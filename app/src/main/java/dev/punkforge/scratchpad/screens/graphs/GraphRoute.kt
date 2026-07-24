@@ -8,3 +8,6 @@ data object BarGraph : NavKey
 
 @Serializable
 data object LineGraph : NavKey
+
+@Serializable
+data object PieGraph : NavKey

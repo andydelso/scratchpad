@@ -5,6 +5,7 @@ import dev.punkforge.scratchpad.nav.Navigator
 import dev.punkforge.scratchpad.nav.ScreenEntry
 import dev.punkforge.scratchpad.screens.graphs.bar.BarGraphScreen
 import dev.punkforge.scratchpad.screens.graphs.line.LineGraphScreen
+import dev.punkforge.scratchpad.screens.graphs.pie.PieGraphScreen
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -22,5 +23,12 @@ val graphsModule = module {
     }
     single<NavMenuItem>(named("line_graph")) {
         NavMenuItem(label = "Line Graph", key = LineGraph)
+    }
+    single<ScreenEntry>(named("pie_graph")) {
+        val navigator = get<Navigator>()
+        ScreenEntry { entry<PieGraph> { PieGraphScreen(onBack = { navigator.goBack() }) } }
+    }
+    single<NavMenuItem>(named("pie_graph")) {
+        NavMenuItem(label = "Pie Graph", key = PieGraph)
     }
 }
